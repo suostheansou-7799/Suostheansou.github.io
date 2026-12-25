@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <!-- Soft Royal-Gold ambient aura -->
+    <radialGradient id="chanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.26"/>
+      <stop offset="56%" stop-color="#F4D35E" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#F4D35E" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="petalFill" x1="160" y1="14" x2="160" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#F4D35E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B2112" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <linearGradient id="petalStroke" x1="160" y1="14" x2="160" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.78"/>
+    </linearGradient>
+
+    <linearGradient id="cornerFill" x1="160" y1="54" x2="160" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4D35E" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B2112" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <linearGradient id="innerFlameFill" x1="160" y1="62" x2="160" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.10"/>
+    </linearGradient>
+
+    <radialGradient id="coreMedallion" cx="44%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.24"/>
+      <stop offset="68%" stop-color="#F4D35E" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0B2112" stop-opacity="0.36"/>
+    </radialGradient>
+
+    <!-- Non-self-intersecting authentic Khmer Phka Chan cardinal petal path -->
+    <path id="chanPetalShape"
+          d="M160 14
+             C176 26 189 41 194 58
+             C192 66 187 72 182 74
+             C178 75 177 70 180 68
+             C182 67 184 68 184 70
+             C188 73 194 70 198 63
+             C200 59 201 55 201 51
+             C214 69 216 97 202 119
+             C194 131 179 138 160 138
+             C141 138 126 131 118 119
+             C104 97 106 69 119 51
+             C119 55 120 59 122 63
+             C126 70 132 73 136 70
+             C136 68 138 67 140 68
+             C143 70 142 75 138 74
+             C133 72 128 66 126 58
+             C131 41 144 26 160 14 Z"/>
+
+    <!-- Diagonal corner sepal shape (drawn upright before 45-deg rotations) -->
+    <path id="cornerLeafShape"
+          d="M160 156 L124 114 C121 90 126 72 140 62 C149 56 155 54 160 52 C165 54 171 56 180 62 C194 72 199 90 196 114 Z"/>
+
+    <!-- Clean cutout masks so overlapping translucent layers NEVER show hidden back lines -->
+    <mask id="maskBehindMain">
+      <rect width="320" height="320" fill="#FFFFFF"/>
+      <use href="#chanPetalShape" transform="rotate(0 160 160)" fill="#000000"/>
+      <use href="#chanPetalShape" transform="rotate(90 160 160)" fill="#000000"/>
+      <use href="#chanPetalShape" transform="rotate(180 160 160)" fill="#000000"/>
+      <use href="#chanPetalShape" transform="rotate(270 160 160)" fill="#000000"/>
+      <circle cx="160" cy="160" r="45.5" fill="#000000"/>
+    </mask>
+
+    <mask id="maskOutsideCenter">
+      <rect width="320" height="320" fill="#FFFFFF"/>
+      <circle cx="160" cy="160" r="45.5" fill="#000000"/>
+    </mask>
+
+    <!-- Full cardinal petal detail group -->
+    <g id="chanPetal">
+      <use href="#chanPetalShape" fill="url(#petalFill)" stroke="url(#petalStroke)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Fine central ridge from inner flame tip to outer petal peak -->
+      <path d="M160 63 L160 17" stroke="#FDE047" stroke-opacity="0.6" stroke-width="1.35" stroke-linecap="round"/>
+      <!-- Inner double-bordered Khmer flame bud resting on the center circle -->
+      <path d="M160 116
+               C146 111 142 98 147 84
+               C151 74 156 68 160 62
+               C164 68 169 74 173 84
+               C178 98 174 111 160 116 Z"
+            fill="url(#innerFlameFill)" stroke="#F4D35E" stroke-opacity="0.9" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M160 112
+               C151 107 148 97 152 87
+               C154 80 157 75 160 71
+               C163 75 166 80 168 87
+               C172 97 169 107 160 112 Z"
+            fill="#FDE047" fill-opacity="0.14" stroke="#FDE047" stroke-opacity="0.72" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M160 110 L160 75" stroke="#FDE047" stroke-opacity="0.48" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Soft ambient aura -->
+  <circle cx="160" cy="160" r="150" fill="url(#chanGlow)"/>
+
+  <!-- Layer 1: 4 Diagonal Corner Sepals (cleanly masked behind main petals & center) -->
+  <g mask="url(#maskBehindMain)">
+    <use href="#cornerLeafShape" transform="rotate(45 160 160)" fill="url(#cornerFill)" stroke="#F4D35E" stroke-opacity="0.76" stroke-width="2.1" stroke-linejoin="round"/>
+    <use href="#cornerLeafShape" transform="rotate(135 160 160)" fill="url(#cornerFill)" stroke="#F4D35E" stroke-opacity="0.76" stroke-width="2.1" stroke-linejoin="round"/>
+    <use href="#cornerLeafShape" transform="rotate(225 160 160)" fill="url(#cornerFill)" stroke="#F4D35E" stroke-opacity="0.76" stroke-width="2.1" stroke-linejoin="round"/>
+    <use href="#cornerLeafShape" transform="rotate(315 160 160)" fill="url(#cornerFill)" stroke="#F4D35E" stroke-opacity="0.76" stroke-width="2.1" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Layer 2: 4 Main Cardinal Khmer Phka Chan Petals (cleanly masked outside center ring) -->
+  <g mask="url(#maskOutsideCenter)">
+    <use href="#chanPetal" transform="rotate(0 160 160)"/>
+    <use href="#chanPetal" transform="rotate(90 160 160)"/>
+    <use href="#chanPetal" transform="rotate(180 160 160)"/>
+    <use href="#chanPetal" transform="rotate(270 160 160)"/>
+  </g>
+
+  <!-- Layer 3: Crisp Concentric Double-Circle Medallion Center (ផ្ចិតផ្កាចន្ទន៍) -->
+  <circle cx="160" cy="160" r="45" fill="#0F2E18" fill-opacity="0.32" stroke="#F4D35E" stroke-opacity="0.94" stroke-width="2.5"/>
+  <circle cx="160" cy="160" r="34.5" fill="url(#coreMedallion)" stroke="#FDE047" stroke-opacity="0.90" stroke-width="2.1"/>
+</svg>
