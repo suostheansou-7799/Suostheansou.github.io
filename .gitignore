@@ -1,0 +1,14 @@
+# Local backups & raw unused images (kept safely on local PC, not pushed to GitHub)
+deleted/
+Edited.JPG
+Edited with Flag Cambodai.PNG
+background.jpg
+profile.PNG
+Profile2.jpg
+
+# OS & Python noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
