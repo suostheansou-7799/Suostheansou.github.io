@@ -499,13 +499,16 @@ svg.ic-fill {
 }
 
 .romduol-hero-pose {
-  width: 410px;
-  height: 410px;
-  top: -18px;
+  width: 500px;
+  height: 500px;
+  max-width: none;
+  top: -54px;
   left: 50%;
   transform: translateX(-50%);
-  opacity: 0.34;
+  opacity: 0.4;
   z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 96%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 96%);
 }
 
 .romduol-banner {
@@ -531,7 +534,7 @@ svg.ic-fill {
   z-index: 1;
   max-width: 1140px;
   margin: 0 auto;
-  padding: 34px 24px 26px;
+  padding: 52px 24px 26px;
 }
 
 .hero-grid {
@@ -2092,14 +2095,15 @@ svg.ic-fill {
   }
   .hero-pose {
     order: -1;
-    padding-top: 6px;
+    padding-top: 28px;
     padding-bottom: 0;
   }
   .romduol-hero-pose {
-    width: 310px;
-    height: 310px;
-    top: -10px;
-    opacity: 0.36;
+    width: 390px;
+    height: 390px;
+    max-width: none;
+    top: -32px;
+    opacity: 0.42;
   }
   .hero-pose-img {
     max-width: 268px;
@@ -2171,7 +2175,7 @@ svg.ic-fill {
     height: 36px;
   }
   .hero-inner {
-    padding: 20px 16px 24px;
+    padding: 28px 16px 24px;
   }
   .romduol-hero-left {
     width: 220px;
@@ -2180,8 +2184,9 @@ svg.ic-fill {
     left: -68px;
   }
   .romduol-hero-pose {
-    width: 280px;
-    height: 280px;
+    width: 360px;
+    height: 360px;
+    top: -26px;
   }
   .hero-pose-img {
     max-width: 242px;
